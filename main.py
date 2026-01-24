@@ -10,6 +10,9 @@ from ai.mathagent import MathAgent
 with open(__file__+"/../ml/classes.json", "r") as f:
     label_to_index = json.load(f)
 
+print(len(label_to_index))
+
+
 model = loadTrainedModel()
 pipeline = PipeLine(label_to_index, model=model)
 
