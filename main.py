@@ -3,14 +3,12 @@ from PIL import ImageGrab
 import numpy as np
 import json
 
-from ml.cnn.model import loadTrainedModel
-from ai.pipeline import PipeLine
-from ai.mathagent import MathAgent
+from model.ml.cnn.model import loadTrainedModel
+from model.ai.pipeline import PipeLine
+from model.ai.mathagent import MathAgent
 
-with open(__file__+"/../ml/classes.json", "r") as f:
+with open(__file__+"/../model/ml/classes.json", "r") as f:
     label_to_index = json.load(f)
-
-print(len(label_to_index))
 
 
 model = loadTrainedModel()

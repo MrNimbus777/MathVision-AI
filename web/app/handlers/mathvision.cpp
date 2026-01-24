@@ -11,26 +11,6 @@
 #include <thread>
 #pragma comment(lib, "ws2_32.lib")
 
-std::string base64_image(const uint8_t* data, size_t len) {
-    static const char table[] =
-        "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
-
-    std::string out;
-    out.reserve(((len + 2) / 3) * 4);
-
-    for (size_t i = 0; i < len; i += 3) {
-        uint32_t n = data[i] << 16;
-        if (i + 1 < len) n |= data[i + 1] << 8;
-        if (i + 2 < len) n |= data[i + 2];
-
-        out.push_back(table[(n >> 18) & 63]);
-        out.push_back(table[(n >> 12) & 63]);
-        out.push_back(i + 1 < len ? table[(n >> 6) & 63] : '=');
-        out.push_back(i + 2 < len ? table[n & 63] : '=');
-    }
-    return out;
-}
-
 class Plugin : public IPlugin {
 private:
     SOCKET sock;
@@ -50,12 +30,12 @@ public:
         LPCSTR cmd = "python app/handlers/python/main.py";
 
         if (!CreateProcessA(
-                nullptr,       // No module name (use command line)
+                nullptr,       // No module name
                 (LPSTR)cmd,    // Command line
                 nullptr,       // Process handle not inheritable
                 nullptr,       // Thread handle not inheritable
                 FALSE,         // Set handle inheritance to FALSE
-                CREATE_NEW_CONSOLE, // Optional: hide console
+                CREATE_NEW_CONSOLE,
                 nullptr,       // Use parent's environment block
                 nullptr,       // Use parent's starting directory 
                 &si,
@@ -86,7 +66,7 @@ public:
 
             if (connect(sock, (sockaddr*)&addr, sizeof(addr)) == 0) {
                 _LOGGER_->log("Connected to Python server!");
-                break; // Connected successfully
+                break;
             }
 
             closesocket(sock);
