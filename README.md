@@ -37,8 +37,8 @@ You can choose between two implementations of the "model API":
 **Steps:**  
 1. Download the repository  
 2. Install Python and PyTorch  
-3. Launch the app  
-4. Draw or upload a grayscale image of a math expression  
+3. Launch ```py .\main.py```
+4. Draw image of a math expression  
 5. Get the recognized expression and evaluation
 
 ### 2. C++ Web Server
@@ -48,8 +48,8 @@ You can choose between two implementations of the "model API":
 - C++17 standard compatible
 
 **Steps:**  
-1. Download the repository  
-2. Launch the server  
+1. Download the repository
+2. Launch the server
 3. Open the web interface and draw your expression
 
 > More detailed instructions are available on the [project wiki](https://github.com/MrNimbus777/CRouter/wiki).
