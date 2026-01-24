@@ -41,6 +41,9 @@ You can choose between two implementations of the "model API":
 4. Draw image of a math expression  
 5. Get the recognized expression and evaluation
 
+<img width="1003" height="371" alt="image" src="https://github.com/user-attachments/assets/ccf34a7f-4708-4fb0-8b4c-aeafb69163eb" />
+
+
 ### 2. C++ Web Server
 
 **Requirements:**  
