@@ -52,7 +52,7 @@ You can choose between two implementations of the "model API":
 2. Launch the server
 3. Open the web interface and draw your expression
 
-> More detailed instructions are available on the [project wiki](https://github.com/MrNimbus777/CRouter/wiki).
+> More detailed instructions are available on the [CRouter wiki](https://github.com/MrNimbus777/CRouter/wiki).
 
 ---
 
