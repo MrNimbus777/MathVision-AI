@@ -52,6 +52,8 @@ You can choose between two implementations of the "model API":
 2. Launch the server
 3. Open the web interface and draw your expression
 
+<img width="1750" height="742" alt="image" src="https://github.com/user-attachments/assets/8fef35e7-e0f0-4104-8063-0fc854509426" />
+
 > More detailed instructions are available on the [CRouter wiki](https://github.com/MrNimbus777/CRouter/wiki).
 
 ---
