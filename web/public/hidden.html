@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Canvas Draw Test</title>
+<style>
+  body { margin: 0; background: #000; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; }
+  canvas { border: 1px solid #fff; touch-action: none; }
+  button { margin-top: 10px; padding: 10px; font-size: 16px; }
+</style>
+</head>
+<body>
+
+<canvas id="drawCanvas" width="1200" height="400"></canvas>
+<button id="sendBtn">Send to Server</button>
+
+<script>
+const canvas = document.getElementById('drawCanvas');
+const ctx = canvas.getContext('2d');
+
+// Black background
+ctx.fillStyle = 'black';
+ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+// White pen settings
+ctx.strokeStyle = 'white';
+ctx.lineWidth = 6;
+ctx.lineCap = 'round';
+
+let drawing = false;
+let lastX = 0, lastY = 0;
+
+function startDraw(e) {
+    drawing = true;
+    const rect = canvas.getBoundingClientRect();
+    lastX = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+    lastY = (e.touches ? e.touches[0].clientY : e.clientY) - rect.top;
+}
+
+function draw(e) {
+    if (!drawing) return;
+    const rect = canvas.getBoundingClientRect();
+    const x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+    const y = (e.touches ? e.touches[0].clientY : e.clientY) - rect.top;
+
+    ctx.beginPath();
+    ctx.moveTo(lastX, lastY);
+    ctx.lineTo(x, y);
+    ctx.stroke();
+
+    lastX = x;
+    lastY = y;
+}
+
+function endDraw() {
+    drawing = false;
+}
+
+canvas.addEventListener('mousedown', startDraw);
+canvas.addEventListener('mousemove', draw);
+canvas.addEventListener('mouseup', endDraw);
+canvas.addEventListener('mouseout', endDraw);
+
+canvas.addEventListener('touchstart', startDraw);
+canvas.addEventListener('touchmove', draw);
+canvas.addEventListener('touchend', endDraw);
+
+// Send canvas image to server
+document.getElementById('sendBtn').addEventListener('click', () => {
+    const base64String = canvas.toDataURL('image/jpeg', 0.9).split(',')[1];
+
+    fetch('http://localhost:8080/mathvision', {
+        method: 'POST',
+        body: base64String,
+        headers: {
+            'Content-Type': 'image/jpeg'
+        }
+    })
+    .then(res => res.text())
+    .then(console.log)
+    .catch(console.error);
+});
+</script>
+
+</body>
+</html>
