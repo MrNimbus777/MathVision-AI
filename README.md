@@ -1,6 +1,6 @@
 # MathVision-AI
 
-**University Project** – An application for recognizing and evaluating simple math expressions from images.
+An application for recognizing and evaluating simple math expressions from images.
 
 ---
 
